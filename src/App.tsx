@@ -60,6 +60,7 @@ import { AnimatePresence } from 'framer-motion';
 import AnimatedDialog from './components/AnimatedDialog';
 import AgentFAB from './components/Agent/AgentFAB';
 import AgentDialog from './components/Agent/AgentDialog';
+import { createDisplayJson } from './utils/jsonSafety';
 
 // Place this above the App component, or below the theme definition
 const printStyles = {
@@ -315,7 +316,7 @@ const App = observer(() => {
         // If stored data exists, regenerate script (to adapt to language changes)
         if (originalJson) {
           try {
-          const generatedScript = generateScript(originalJson, language);
+          const generatedScript = generateScript(originalJson, configStore.characterLanguage);
             if (customTitle) generatedScript.title = customTitle;
             if (customAuthor) generatedScript.author = customAuthor;
             scriptStore.setScript(generatedScript);
@@ -417,7 +418,7 @@ const App = observer(() => {
 
   const handleGenerate = (json: string, title?: string, author?: string) => {
     try {
-      const generatedScript = generateScript(json, language);
+      const generatedScript = generateScript(json, configStore.characterLanguage);
 
       // Override title and author
       if (title) generatedScript.title = title;
@@ -450,7 +451,7 @@ const App = observer(() => {
   useEffect(() => {
         if (originalJson && isInitialized) {
       try {
-        const generatedScript = generateScript(originalJson, language);
+        const generatedScript = generateScript(originalJson, configStore.characterLanguage);
 
         // Restore custom title and author
         if (customTitle) generatedScript.title = customTitle;
@@ -464,7 +465,7 @@ const App = observer(() => {
         setJsonParseError(`${t('input.errorParse')}: ${errorMessage}`);
       }
     }
-  }, [language, originalJson, customTitle, customAuthor, isInitialized]);
+  }, [language, originalJson, customTitle, customAuthor, isInitialized, configStore.characterLanguage]);
 
   // Update character order and sync to JSON
   const handleReorderCharacters = (team: string, newOrder: string[], columnLeftCount?: number) => {
@@ -806,6 +807,11 @@ const App = observer(() => {
         if (updatedScript.secondPageRules) {
           updatedScript.secondPageRules = [...updatedScript.secondPageRules, newRule];
         }
+        console.log(
+          "BEFORE setScript",
+          updatedScript.storytellerOtherNightTitleImage,
+          updatedScript.useStorytellerOtherNightTitleImage
+        );
         scriptStore.setScript(updatedScript);
 
         // Sync to JSON
@@ -845,7 +851,7 @@ const App = observer(() => {
       const jsonArray = Array.isArray(parsedJson) ? parsedJson : [];
 
       // Character dictionary for current language
-      const currentDict = getCharacterDictionary(language);
+          const currentDict = getCharacterDictionary(configStore.characterLanguage);
 
       // Helper: find character in dictionary by name or id
       const findCharacterInDict = (item: any): Character | null => {
@@ -1061,7 +1067,7 @@ const App = observer(() => {
 
     // Parse default JSON, generate empty script (so add buttons can add characters)
     try {
-      const generatedScript = generateScript(defaultJson, language);
+      const generatedScript = generateScript(defaultJson, configStore.characterLanguage);
       scriptStore.updateScript({
         script: generatedScript,
         originalJson: defaultJson,
@@ -1108,7 +1114,7 @@ const App = observer(() => {
             onOpenAboutDialog={() => setAboutDialogOpen(true)}
             onJsonChange={handleJsonChange}
             hasScript={script !== null}
-            currentJson={originalJson}
+            currentJson={createDisplayJson(originalJson)}
             jsonParseError={jsonParseError}
           />
           {exportJsonDialogOpen && (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Box,
@@ -58,8 +58,6 @@ const ScriptPreview = observer(() => {
   const [loading, setLoading] = useState<boolean>(true);
   const [originalJson, setOriginalJson] = useState<string>('');
   const [sharedName, setSharedName] = useState<string>('');
-  const tRef = useRef(t);
-  tRef.current = t;
 
   const isShared = Boolean(shareId);
 
@@ -85,10 +83,10 @@ const ScriptPreview = observer(() => {
           }
           setSharedName(result.name);
           setOriginalJson(result.json);
-          setScript(generateScript(result.json, language));
+          setScript(generateScript(result.json, configStore.characterLanguage));
           trackPreviewScript({ scriptName: result.name });
         } catch (err) {
-          setError(`${tRef.current('error.loadFailed')}：${err instanceof Error ? err.message : tRef.current('error.unknownError')}`);
+          setError(`${t('error.loadFailed')}：${err instanceof Error ? err.message : t('error.unknownError')}`);
         } finally {
           setLoading(false);
         }
@@ -114,10 +112,10 @@ const ScriptPreview = observer(() => {
             jsonString = decodeURIComponent(jsonParam);
           }
           setOriginalJson(jsonString);
-          setScript(generateScript(jsonString, language));
+          setScript(generateScript(jsonString, configStore.characterLanguage));
           trackPreviewScript({ scriptName: scriptName || 'shared' });
         } catch (err) {
-          setError(`${tRef.current('error.loadFailed')}：${err instanceof Error ? err.message : tRef.current('error.unknownError')}`);
+          setError(`${t('error.loadFailed')}：${err instanceof Error ? err.message : t('error.unknownError')}`);
         } finally {
           setLoading(false);
         }
@@ -126,7 +124,7 @@ const ScriptPreview = observer(() => {
 
       // 3) Legacy: script name lookup
       if (!scriptName) {
-        setError(tRef.current('error.noScriptName'));
+        setError(t('error.noScriptName'));
         setLoading(false);
         return;
       }
@@ -134,7 +132,7 @@ const ScriptPreview = observer(() => {
       const decodedName = decodeURIComponent(scriptName);
       const jsonUrl = getScriptJsonUrl(decodedName);
       if (!jsonUrl) {
-        setError(`${tRef.current('error.scriptNotFound')}：${decodedName}`);
+        setError(`${t('error.scriptNotFound')}：${decodedName}`);
         setLoading(false);
         return;
       }
@@ -142,28 +140,28 @@ const ScriptPreview = observer(() => {
       try {
         const jsonString = await loadScriptJson(jsonUrl);
         setOriginalJson(jsonString);
-        setScript(generateScript(jsonString, language));
+        setScript(generateScript(jsonString, configStore.characterLanguage));
         trackPreviewScript({ scriptName: decodedName });
       } catch (err) {
-        setError(`${tRef.current('error.loadFailed')}：${err instanceof Error ? err.message : tRef.current('error.unknownError')}`);
+        setError(`${t('error.loadFailed')}：${err instanceof Error ? err.message : t('error.unknownError')}`);
       } finally {
         setLoading(false);
       }
     };
 
     loadScript();
-  }, [scriptName, shareId, searchParams]);
+  }, [scriptName, shareId, searchParams, language, t]);
 
   // Regenerate on language change
   useEffect(() => {
     if (originalJson) {
       try {
-        setScript(generateScript(originalJson, language));
+        setScript(generateScript(originalJson, configStore.characterLanguage));
       } catch (err) {
         console.error('Failed to regenerate script:', err);
       }
     }
-  }, [language, originalJson]);
+  }, [language, originalJson, configStore.characterLanguage]);
 
   const handleExportJson = () => {
     if (!originalJson) return;

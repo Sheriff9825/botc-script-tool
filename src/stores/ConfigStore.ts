@@ -5,6 +5,7 @@ import { toZhCanonicalCharacterId } from '../data/utils/characterIdMapping';
 
 export interface AppConfig {
   language: Language;
+  characterLanguage: Language;
   officialIdParseMode: boolean; // Whether official ID parse mode is enabled
   hideDuplicateJinx: boolean; // Whether to show jinx on only one character card
   jinxVersion: JinxVersionMap; // Per-character jinx rule version ('legacy'|'modern'), default: modern (empty)
@@ -12,6 +13,7 @@ export interface AppConfig {
 
 const DEFAULT_CONFIG: AppConfig = {
   language: DEFAULT_LANGUAGE,
+  characterLanguage: DEFAULT_LANGUAGE,
   officialIdParseMode: false, // Official ID parse mode is disabled by default
   hideDuplicateJinx: false, // Show jinx on both cards by default
   jinxVersion: {}, // All modern by default (only legacy entries stored)
@@ -39,6 +41,7 @@ class ConfigStore {
           ...DEFAULT_CONFIG,
           ...parsed,
           language: normalizeLanguage(parsed.language),
+          characterLanguage: normalizeLanguage(parsed.characterLanguage),
         };
       }
     } catch (error) {
@@ -143,6 +146,12 @@ class ConfigStore {
     this.updateUrlLanguage(language);
   }
 
+  // Set character language (separate from UI language)
+  setCharacterLanguage(language: Language) {
+    this.config.characterLanguage = language;
+    this.saveConfig();
+  }
+
   // Set official ID parse mode
   setOfficialIdParseMode(enabled: boolean) {
     this.config.officialIdParseMode = enabled;
@@ -190,6 +199,11 @@ class ConfigStore {
   // Get current language
   get language() {
     return this.config.language;
+  }
+
+  // Get current character language
+  get characterLanguage() {
+    return this.config.characterLanguage;
   }
 }
 
