@@ -974,11 +974,11 @@ const ScriptRenderer = observer(({
                         />
                         <CharacterImage
                             component="img"
-                            src={"/imgs/images/background/back_tower2.png"}
-                            alt={"back_tower2"}
+                            src={"/imgs/images/background/onion_tower_transparent.png"}
+                            alt={"onion_tower_transparent"}
                             sx={{
                                 position: "absolute",
-                                left: "36%",
+                                left: "26%",
                                 bottom: "0%",
                                 display: "flex",
                                 width: "50%",
@@ -1248,11 +1248,11 @@ const ScriptRenderer = observer(({
                             />
                             <CharacterImage
                                 component="img"
-                                src={"/imgs/images/background/back_tower2.png"}
-                                alt={"back_tower2"}
+                                src={"/imgs/images/background/onion_tower_transparent.png"}
+                                alt={"onion_tower_transparent"}
                                 sx={{
                                     position: "absolute",
-                                    left: "36%",
+                                    left: "26%",
                                     bottom: "0%",
                                     display: "flex",
                                     width: "50%",
@@ -1408,11 +1408,11 @@ const ScriptRenderer = observer(({
                             />
                             <CharacterImage
                                 component="img"
-                                src={"/imgs/images/background/back_tower2.png"}
-                                alt={"back_tower2"}
+                                src={"/imgs/images/background/onion_tower_transparent.png"}
+                                alt={"onion_tower_transparent"}
                                 sx={{
                                     position: "absolute",
-                                    left: "36%",
+                                    left: "26%",
                                     bottom: "0%",
                                     display: "flex",
                                     width: "50%",
@@ -1625,11 +1625,11 @@ const ScriptRenderer = observer(({
                             />
                             <CharacterImage
                                 component="img"
-                                src={"/imgs/images/background/back_tower2.png"}
-                                alt={"back_tower2"}
+                                src={"/imgs/images/background/onion_tower_transparent.png"}
+                                alt={"onion_tower_transparent"}
                                 sx={{
                                     position: "absolute",
-                                    left: "36%",
+                                    left: "26%",
                                     bottom: "0%",
                                     display: "flex",
                                     width: "50%",
