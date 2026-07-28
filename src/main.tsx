@@ -13,6 +13,7 @@ import ScriptPreview from './pages/ScriptPreview.tsx'
 import Changelog from './pages/Changelog.tsx'
 import AllCharacters from './pages/AllCharacters.tsx'
 import ImageGen from './pages/ImageGen.tsx'
+import TokenGenerator from './pages/TokenGenerator.tsx'
 import { I18nProvider } from './utils/i18n.tsx'
 
 // ── Global crash prevention (white-screen defense) ───────────────────────
@@ -96,6 +97,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/changelog" element={<Changelog />} />
           <Route path="/all-characters" element={<AllCharacters />} />
           <Route path="/image-gen" element={<ImageGen />} />
+          <Route path="/token-generator" element={<TokenGenerator />} />
           <Route path="/shared/:shareId" element={<ScriptPreview />} />
         </Routes>
       </HashRouter>

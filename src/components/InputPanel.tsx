@@ -375,7 +375,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
       }, 500);
     } catch (error) {
       console.error('Error during reset:', error);
-      alert(t('dialog.resetFailed'));
+      alert('重置失败，请刷新页面后重试');
       setResetDialogOpen(false);
     }
   };
@@ -585,19 +585,19 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
           gap: 2,
         }}
       >
-        <Typography
-          variant="h5"
+        <Box
           sx={{
-            fontWeight: 'bold',
-            color: '#333',
-            fontSize: { xs: '1.3rem', sm: '1.5rem' },
             width: { xs: '100%', md: 'auto' },
             minWidth: 0,
             flexShrink: 1,
+            display: 'flex',
+            gap: 1,
+            flexWrap: 'wrap',
           }}
         >
-          {t('app.title')}
-        </Typography>
+          <Button variant="contained" onClick={() => navigate('/')} sx={{ minHeight: 44, width: { xs: '100%', sm: 330 }, fontSize: { xs: '0.85rem', sm: '1rem' } }}>{t('app.title')}</Button>
+          <Button variant="outlined" onClick={() => navigate('/token-generator')} sx={{ minHeight: 44, width: { xs: '100%', sm: 330 }, fontSize: { xs: '0.85rem', sm: '1rem' } }}>Token Generator</Button>
+        </Box>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={{ xs: 1.5, sm: 1 }}
